@@ -1,19 +1,26 @@
-import { Button } from "@/components/ui/button"
+import { HeroSection, AboutSection, FeaturesSection, PricingSection } from "@/components/ui/hero"
+import { Header } from "@/components/ui/header"
+import { Footer } from "@/components/ui/footer"
 
-export default function Page() {
+export default function DemoOne() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
+    <div className="flex w-full flex-col">
+      <Header />
+      <main className="relative grow">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 isolate overflow-hidden contain-strict"
+        >
+          <div className="absolute inset-0 -top-14 isolate -z-10 bg-[radial-gradient(35%_80%_at_49%_0%,--theme(--color-foreground/.08),transparent)] contain-strict" />
         </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
+        <div className="space-y-24 md:space-y-32">
+          <HeroSection />
+          <AboutSection />
+          <FeaturesSection />
+          <PricingSection />
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   )
 }

@@ -3,6 +3,8 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
+const THEME_CYCLE = ["system", "light", "dark"] as const
+
 function ThemeProvider({
   children,
   ...props
@@ -35,7 +37,7 @@ function isTypingTarget(target: EventTarget | null) {
 }
 
 function ThemeHotkey() {
-  const { resolvedTheme, setTheme } = useTheme()
+  const { theme, setTheme } = useTheme()
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -55,7 +57,19 @@ function ThemeHotkey() {
         return
       }
 
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
+      event.preventDefault()
+
+      const currentTheme = theme ?? "system"
+      const currentIndex = THEME_CYCLE.indexOf(
+        currentTheme as (typeof THEME_CYCLE)[number]
+      )
+      const direction = event.shiftKey ? -1 : 1
+      const nextIndex =
+        currentIndex === -1
+          ? 0
+          : (currentIndex + direction + THEME_CYCLE.length) % THEME_CYCLE.length
+
+      setTheme(THEME_CYCLE[nextIndex])
     }
 
     window.addEventListener("keydown", onKeyDown)
@@ -63,7 +77,7 @@ function ThemeHotkey() {
     return () => {
       window.removeEventListener("keydown", onKeyDown)
     }
-  }, [resolvedTheme, setTheme])
+  }, [theme, setTheme])
 
   return null
 }
